@@ -7,7 +7,7 @@
 
 FROM composer:2 AS composer
 
-FROM php:8.5-fpm-alpine AS build
+FROM php:8.6-fpm-alpine AS build
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 RUN apk add --no-cache git unzip gettext
 WORKDIR /srv/site
@@ -27,7 +27,7 @@ COPY VERSION CHANGELOG.md ./
 RUN for po in web/app/mu-plugins/oncloud/languages/*.po; do [ -f "$po" ] && msgfmt -o "${po%.po}.mo" "$po"; done; \
     php bin/check.php --installed
 
-FROM php:8.5-fpm-alpine AS php
+FROM php:8.6-fpm-alpine AS php
 COPY --from=mlocati/php-extension-installer:2 /usr/bin/install-php-extensions /usr/local/bin/
 RUN install-php-extensions mysqli gd intl zip exif opcache bcmath redis
 COPY docker/php.ini /usr/local/etc/php/conf.d/oncloud.ini
