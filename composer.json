@@ -16,7 +16,7 @@
     ],
     "require": {
         "php": ">=8.3",
-        "composer/installers": "2.3.0",
+        "composer/installers": "2.4.0",
         "oncloud/oncloud-wordpress-plugin": "dev-main#4244ad2cb42c3065f657050f2cafa3009a219b62",
         "roots/wordpress-core-installer": "4.0.0",
         "roots/wordpress-no-content": "7.1.3",
